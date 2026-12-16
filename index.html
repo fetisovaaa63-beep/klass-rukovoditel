@@ -2,34 +2,114 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сайт классного руководителя — Фетисова Я.В.</title>
 <style>
-  * { box-sizing:border-box; }
-  body { font-family: Arial, sans-serif; background:#fdf7ff; color:#3a2f4a; margin:0; line-height:1.5; }
-  header { background:linear-gradient(90deg,#c9b6f5,#f5b6d6,#b6dcf5); color:#3a2f4a; padding:28px 20px; text-align:center; }
-  header h1 { margin:0 0 6px; font-size:26px; }
-  header p { margin:0; font-weight:bold; }
+  * { box-sizing:border-box; margin:0; padding:0; }
 
-  .dashboard { max-width:1150px; margin:20px auto; padding:0 15px; display:grid; gap:18px; grid-template-columns:repeat(12,1fr); }
-  .block { background:#fff; border-radius:14px; padding:18px; box-shadow:0 3px 12px rgba(180,142,224,.18); }
-  .block h2 { font-size:17px; color:#8a6fd1; margin:0 0 12px; padding-left:10px; border-left:4px solid #f5a9d0; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    background: #fdf7ff;
+    color: #3a2f4a;
+    line-height: 1.6;
+  }
 
-  .col-12 { grid-column:span 12; }
-  .col-6 { grid-column:span 6; }
-  @media (max-width:800px){ .col-6 { grid-column:span 12; } }
+  header {
+    background: linear-gradient(90deg,#c9b6f5,#f5b6d6,#b6dcf5);
+    color: #3a2f4a;
+    padding: 20px 15px;
+    text-align: center;
+  }
+  header h1 { font-size: 20px; margin-bottom: 5px; }
+  header p { font-size: 14px; font-weight: bold; }
 
-  .hero { background:#e3f2fd; border-radius:12px; padding:18px; text-align:center; font-size:15px; }
+  /* Контейнер: на телефоне — одна колонка с прокруткой */
+  .dashboard {
+    max-width: 1000px;
+    margin: 15px auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
-  .portrait { display:flex; gap:16px; align-items:center; }
-  .avatar { width:90px; height:90px; border-radius:50%; background:linear-gradient(135deg,#f5a9d0,#c9b6f5); color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; flex-shrink:0; }
-  .portrait h3 { margin:0 0 6px; font-size:17px; color:#8a6fd1; }
-  .portrait p { margin:3px 0; font-size:14px; }
+  /* Все блоки одинаковой ширины и с внутренним отступом */
+  .block {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 3px 10px rgba(180,142,224,.18);
+    width: 100%;
+  }
 
-  .info-card { background:#f3eaff; border-radius:10px; padding:12px; font-size:14px; }
-  .info-card b { color:#8a6fd1; }
-  .info-card ul { margin:8px 0 0 18px; padding:0; }
+  .block h2 {
+    font-size: 16px;
+    color: #8a6fd1;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 4px solid #f5a9d0;
+  }
 
-  footer { background:linear-gradient(90deg,#c9b6f5,#f5b6d6,#b6dcf5); color:#3a2f4a; text-align:center; padding:16px; margin-top:20px; font-size:13.5px; font-weight:bold; }
+  .hero {
+    background: #e3f2fd;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .portrait {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#f5a9d0,#c9b6f5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .portrait h3 { font-size: 16px; color: #8a6fd1; margin-bottom: 4px; }
+  .portrait p { font-size: 14px; margin: 2px 0; }
+
+  .info-card {
+    background: #f3eaff;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .info-card b { color: #8a6fd1; }
+  .info-card ul { margin: 8px 0 0 18px; }
+  .info-card li { margin-bottom: 4px; }
+
+  footer {
+    background: linear-gradient(90deg,#c9b6f5,#f5b6d6,#b6dcf5);
+    color: #3a2f4a;
+    text-align: center;
+    padding: 14px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  /* На компьютере — два столбца, блоки одинаковые */
+  @media (min-width: 768px) {
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .block-full {
+      grid-column: 1 / -1;
+    }
+  }
 </style>
 </head>
 <body>
@@ -41,7 +121,7 @@
 
 <div class="dashboard">
 
-  <div class="block col-12">
+  <div class="block block-full">
     <h2>Приветствие и обращение</h2>
     <div class="hero">
       <p><b>Добро пожаловать на мой персональный сайт классного руководителя!</b></p>
@@ -49,7 +129,7 @@
     </div>
   </div>
 
-  <div class="block col-6">
+  <div class="block">
     <h2>Обо мне</h2>
     <div class="portrait">
       <div class="avatar">ЯФ</div>
@@ -66,7 +146,7 @@
     </div>
   </div>
 
-  <div class="block col-6">
+  <div class="block">
     <h2>Макет «Классный руководитель»</h2>
     <div class="info-card">
       <p><b>Информационный блок с основными направлениями работы:</b></p>
@@ -80,7 +160,7 @@
     </div>
   </div>
 
-  <div class="block col-12">
+  <div class="block block-full">
     <h2>Подборка классных часов к Новому году</h2>
     <div class="info-card">
       <p><b>Размещение материалов для проведения новогодних классных часов:</b></p>
@@ -94,7 +174,7 @@
     </div>
   </div>
 
-  <div class="block col-6">
+  <div class="block">
     <h2>Беседы и встречи</h2>
     <div class="info-card">
       <p><b>Материалы для воспитательной работы:</b></p>
@@ -108,7 +188,7 @@
     </div>
   </div>
 
-  <div class="block col-6">
+  <div class="block">
     <h2>Методическая копилка</h2>
     <div class="info-card">
       <p><b>Раздел с полезными материалами:</b></p>
@@ -125,7 +205,7 @@
 </div>
 
 <footer>
-  © 2026 Сайт классного руководителя Фетисова Я.В.  
+  © 2026 Сайт классного руководителя Фетисова Я.В.
 </footer>
 
 </body>
